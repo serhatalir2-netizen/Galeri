@@ -11,10 +11,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: ZIP dosyasını aç
+      - name: ZIP dosyalarını aç
         run: |
           test -f project.zip || { echo "project.zip bulunamadı"; exit 1; }
           unzip -q -o project.zip -d src
+          for z in update*.zip; do
+            if [ -f "$z" ]; then unzip -q -o "$z" -d src; fi
+          done
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
